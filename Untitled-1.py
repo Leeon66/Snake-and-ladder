@@ -1,8 +1,7 @@
 import random
 
 def get_board_map():
-    # Defines the special squares on a 100-tile board
-    # Keys are starting tiles, values are destination tiles
+    
     return {
         # Ladders
         3: 22, 5: 8, 11: 26, 20: 29, 
@@ -14,7 +13,7 @@ def get_board_map():
     }
 
 def process_move(current_pos, roll, target, board):
-    # Calculates movement and applies snake/ladder effects
+    # Calculates movement and applies snake/ladder 
     new_pos = current_pos + roll
     
     if new_pos > target:
