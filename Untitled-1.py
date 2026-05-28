@@ -1,75 +1,52 @@
 import random
 
-# Dictionary representing the board's shortcuts
-SNAKES = {17: 7, 54: 34, 62: 19, 98: 79}
-LADDERS = {3: 38, 24: 60, 42: 68, 71: 91}
+def get_board_map():
+    # Defines the special squares on a 100-tile board
+    # Keys are starting tiles, values are destination tiles
+    return {
+        # Ladders
+        3: 22, 5: 8, 11: 26, 20: 29, 
+        27: 46, 51: 67, 71: 92, 78: 80,
+        # Snakes
+        17: 4, 19: 7, 21: 9, 28: 10,
+        54: 34, 62: 19, 64: 60, 87: 36,
+        93: 73, 95: 75, 98: 79
+    }
 
-def roll_dice():
-    """Simulates rolling a 6-sided dice."""
-    return random.randint(1, 6)
+def process_move(current_pos, roll, target, board):
+    # Calculates movement and applies snake/ladder effects
+    new_pos = current_pos + roll
+    
+    if new_pos > target:
+        print("Roll exceeds 100. Turn skipped.")
+        return current_pos
+    
+    if new_pos in board:
+        destination = board[new_pos]
+        if destination > new_pos:
+            print(f"Landed on {new_pos}. Ladder! Climb to {destination}.")
+        else:
+            print(f"Landed on {new_pos}. Snake! Slide to {destination}.")
+        return destination
+    
+    return new_pos
 
-def check_snakes_and_ladders(position):
-    """Checks if the player or computer landed on a snake or a ladder."""
-    if position in SNAKES:
-        print(f"Oh no! Bitten by a snake! Slither down to {SNAKES[position]}.")
-        return SNAKES[position]
-    elif position in LADDERS:
-        print(f"Woohoo! Found a ladder! Climb up to {LADDERS[position]}.")
-        return LADDERS[position]
-    return position
+def play_game():
+    position = 0
+    target = 100
+    board = get_board_map()
+    
+    print("Game Start: Reach 100 to win.")
+    
+    while position < target:
+        input("Press Enter to roll the die...")
+        roll = random.randint(1, 6)
+        print(f"You rolled a {roll}.")
+        
+        position = process_move(position, roll, target, board)
+        print(f"Position: {position}")
+        
+    print("Game Over: You reached 100!")
 
-def play_turn(player_name, current_position, is_computer=False):
-    """Handles a single turn for either the player or the computer."""
-    if is_computer:
-        print(f"\nComputer's turn...")
-    else:
-        input(f"\nYour turn. Press Enter to roll the dice...")
-    
-    dice_value = roll_dice()
-    print(f"{player_name} rolled a {dice_value}!")
-    
-    new_position = current_position + dice_value
-    
-    # Check if the move exceeds the winning square (100)
-    if new_position > 100:
-        print(f"Oops! Exact number needed to win. {player_name} stays at {current_position}.")
-        return current_position
-    
-    print(f"Moved from {current_position} to {new_position}.")
-    
-    # Check for snakes or ladders
-    new_position = check_snakes_and_ladders(new_position)
-    
-    return new_position
-
-def start_game():
-    """Main function to run the game logic."""
-   
-    print("      Welcome to Snakes and Ladders     ")
-    
-    
-    player_name = input("Enter your name: ")
-    computer_name = "Computer"
-    
-    player_pos = 0
-    computer_pos = 0
-    
-    while player_pos < 100 and computer_pos < 100:
-        # Human Player Turn
-
-        player_pos = play_turn(player_name, player_pos, is_computer=False)
-        print(f"{player_name} is now at position {player_pos}")
-        if player_pos == 100:
-            print(f"\nCONGRATULATIONS! {player_name} wins the game!")
-            break
-            
-        # Computer Turn
-        computer_pos = play_turn(computer_name, computer_pos, is_computer=True)
-        print(f"{computer_name} is now at position {computer_pos}")
-        if computer_pos == 100:
-            print(f"\nGame Over! {computer_name} wins the game!")
-            break
-
-# Run the game
 if __name__ == "__main__":
-    start_game()
+    play_game()
